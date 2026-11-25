@@ -1,22 +1,33 @@
 ---
 name: obsidian-markdown
-description: Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.
+description: Create and edit Obsidian vault Markdown and native Bases (.base files), including wikilinks, embeds, callouts, and properties. Use for Obsidian notes, vault maintenance, or Bases views; follow each project's existing document and link conventions.
 ---
 
 # Obsidian Flavored Markdown Skill
 
 Create and edit valid Obsidian Flavored Markdown. Obsidian extends CommonMark and GFM with wikilinks, embeds, callouts, properties, comments, and other syntax. This skill covers only Obsidian-specific extensions -- standard Markdown (headings, bold, italic, lists, quotes, code blocks, tables) is assumed knowledge.
 
-## Workflow: Creating an Obsidian Note
+## Editing an Existing Vault
 
-1. **Add frontmatter** with properties (title, tags, aliases) at the top of the file. See [PROPERTIES.md](references/PROPERTIES.md) for all property types.
+- Read applicable project instructions and inspect relevant notes and templates. Search titles and aliases before creating a note; update the existing home for a topic when appropriate.
+- Preserve user statements, unrelated frontmatter, established property names and types, and original creation dates. Follow the vault's convention for updating modification dates and recording consequential decisions; do not add a change entry for every cosmetic edit.
+- Follow local provenance rules. Template defaults are not evidence of authorship: label assistant suggestions and mixed-origin additions accurately without rewriting historical attribution. Do not impose a new property schema on the vault.
+- Check affected link targets and use vault-relative paths when names are ambiguous. Preserve intentional unresolved links; do not invent target content merely to make a link resolve.
+- For agent-side file moves, renames, or heading changes, find and repair affected wikilinks, embeds, quoted property links, and relative Markdown links (including encoded paths and anchors). Inspect explicit file/path references in `.base` files too; preserve unrelated filters and formulas. Do not assume shell edits trigger Obsidian's automatic link rewriting.
+- Verify changed YAML, references, anchors and formatting with available tools. Inspect in Obsidian when available; otherwise report rendering as unverified. Do not claim an app check from source inspection alone.
+
+For native Bases work, read [BASES.md](references/BASES.md). Keep canonical information in notes and properties; a Base defines a view over it.
+
+## Creating an Obsidian Note
+
+1. **Reuse an appropriate local template**, including frontmatter when useful. Preserve the vault's fields and types rather than automatically adding title, tags or aliases. See [PROPERTIES.md](references/PROPERTIES.md) for property syntax.
 2. **Write content** using standard Markdown for structure, plus Obsidian-specific syntax below.
-3. **Link related notes** using wikilinks (`[[Note]]`) for internal vault connections, or standard Markdown links for external URLs.
-4. **Embed content** from other notes, images, or PDFs using the `![[embed]]` syntax. See [EMBEDS.md](references/EMBEDS.md) for all embed types.
-5. **Add callouts** for highlighted information using `> [!type]` syntax. See [CALLOUTS.md](references/CALLOUTS.md) for all callout types.
-6. **Verify** the note renders correctly in Obsidian's reading view.
+3. **Link related notes** using the project's existing convention. Both wikilinks and relative Markdown links are valid; use standard Markdown links for external URLs.
+4. **Embed content when useful** using `![[embed]]`. See [EMBEDS.md](references/EMBEDS.md) for supported types.
+5. **Add callouts when helpful** using `> [!type]`. See [CALLOUTS.md](references/CALLOUTS.md) for options.
+6. **Resolve template variables** in finished notes and verify the changed source and references. Preserve placeholders in reusable templates; quote YAML placeholders such as `"{{date}}"` and edit templates in Source mode to avoid property-editor rewriting.
 
-> When choosing between wikilinks and Markdown links: use `[[wikilinks]]` for notes within the vault (Obsidian tracks renames automatically) and `[text](url)` for external URLs only.
+> Obsidian can update internal links for app-managed renames, depending on settings. This does not replace reference checks for agent-side edits. Shared repository documentation may intentionally use relative Markdown links even inside a vault.
 
 ## Internal Links (Wikilinks)
 
