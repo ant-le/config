@@ -6,6 +6,7 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[2]
 for relative in [
     'agents/mcp.json', 'agents/claude/settings.json',
+    'agents/antigravity/skills.json',
     'agents/opencode/opencode.json', 'agents/opencode/cli.json',
     'nvim/lazy-lock.json',
 ]:

@@ -3,6 +3,8 @@
 `AGENTS.md`, `skills/`, and `mcp.json` are the portable source. The Mac's
 existing native symlinks continue to use this checkout. Its Codex TOML currently
 matches `mcp.json`; Claude's matching definitions live in ignored account state.
+`antigravity/skills.json` registers this Mac's common `~/.agents/skills` directory
+with Antigravity; native MCP registrations remain separate for each provider.
 Native configuration setup keeps each host's account state separate.
 `claude/settings.json` contains the selected shared theme/instruction discovery
 settings. Never publish Claude account state, OAuth tokens or Codex auth files.
@@ -65,8 +67,10 @@ $development-retrospective Reassess our workflow for a new model; research and p
 ```
 
 Use native local skill links to this source, following the existing Obsidian
-skill convention. Codex uses `~/.agents/skills`, Claude `~/.claude/skills`, and
-Antigravity `~/.gemini/config/skills`. Restart an idle T3 agent session to refresh
+skill convention. Codex and Muse use `~/.agents/skills`; Claude uses
+`~/.claude/skills`. Antigravity includes the common directory through
+`~/.gemini/config/skills.json`, linked to [the shared manifest](antigravity/skills.json).
+Restart an idle T3 agent session to refresh
 discovery. These are skill files and a profile interpreted by the coordinator,
 not a new T3 settings schema or background service. See the
 [authoring and model rationale](skills/model-council/references/authoring-basis.md).
@@ -78,14 +82,57 @@ import or duplicate installation is needed. Its native personal instructions at
 only when the destination is absent; preserve existing personal instructions.
 Muse's `/rules` command confirms the native file loads, and
 `muse skills list --source user --json` checks skill discovery and activation.
-Verified locally with Muse Code 1.4.14: all four shared skills are enabled with
-no diagnostics. Native Muse instructions take precedence over its foreign
+Verified locally with Muse Code 1.4.25 on November 26: all five Mac shared skills
+are enabled with no diagnostics. Native Muse instructions take precedence over its foreign
 personal-rule fallback; this avoids relying on Claude's `@` import wrapper.
 Project instructions and skills still require a trusted workspace. See Muse's
 [configuration](https://dev.meta.ai/docs/muse-code/configuration) and
 [skill discovery](https://dev.meta.ai/docs/muse-code/extending) documentation.
 The root `muse/` directory stays ignored, including credentials, trust records,
 settings, locks and this machine's instruction symlink.
+
+## Local Mac setup and acceptance
+
+T3's local server was verified at **0.1.13** on November 26. Keep the portable
+skill bundles in this checkout and link each selected bundle into `~/.agents/skills`
+and `~/.claude/skills`. Preserve existing provider-owned skills and plugins.
+Antigravity's `~/.gemini/config/skills.json` points to
+`~/.config/agents/antigravity/skills.json`; its T3 profile links that manifest too.
+T3 0.1.12+ supports this profile linking and shared-manifest discovery.
+Use absolute manifest paths here: the CLI does not expand `~`, and T3's profile
+has a different base directory. This Mac's
+manifest uses `/Users/anton/.agents/skills`; create a host-local manifest with the
+correct absolute path on another machine rather than linking the Mac manifest.
+The four individual Antigravity skill links were retired after native ACP command
+discovery confirmed all five selected skills, including `obsidian-markdown`.
+The discovery check used an isolated profile with placeholder authentication and
+no model call; it does not establish live account or MCP acceptance.
+
+[mcp.json](mcp.json) is the Mac's credential-free registration source. Codex uses
+the linked [TOML](codex/config.toml); Claude stores matching definitions in its
+native private configuration. Muse uses native `muse mcp add-json <name> '<entry>' --user`
+to merge definitions into `~/.config/muse/settings.json`. Antigravity's native
+`agy mcp add <name> <url>` writes `~/.gemini/config/mcp_config.json`, using
+`serverUrl` rather than the shared source's `url`. The Mac currently uses T3's
+managed Antigravity executable, which is not installed as `agy` on the shell PATH.
+Its isolated T3 profile needs a separate `config/mcp_config.json`; do not assume
+the CLI's management commands target it when `GEMINI_HOME` is set. Merge only the
+intended server entries, preserve profile-owned entries and keep native files mode 0600.
+November 26 registration checks: Muse's native list reports Context7 and Tavily
+enabled; terminal Antigravity lists both, and the isolated T3 MCP file contains
+the same definitions. The previous native files and retired-link record are backed
+up locally under `~/.local/state/shared-agent-config/`.
+
+Registration is separate from authentication. Codex and Claude offer **Sign in**
+on supported MCP OAuth notices in T3; this is not shared OAuth storage or universal
+provider support. Verify a real Context7 lookup and Tavily search in a fresh session
+before claiming authenticated acceptance. Preserve existing API-key overrides on
+other hosts rather than replacing them with the Mac's OAuth URLs.
+
+Provider-native plugins remain native; linking machines does not install plugins,
+sync skills or share credentials. No additional plugin manager is required for these
+shared skill bundles. See T3's [remote access](https://github.com/pingdotgg/t3code/blob/v0.1.13/docs/user/remote-access.md)
+and [MCP sign-in support](https://github.com/pingdotgg/t3code/pull/39921).
 
 ## Native coding host workflow
 
@@ -148,13 +195,16 @@ initial reconciliation is complete, so it is not part of routine updates.
 
 - Link the shared instructions and full skill bundles from this checkout.
   Codex/Muse discover ~/.agents/skills; Claude uses ~/.claude/skills;
-  Antigravity uses ~/.gemini/config/skills. Muse's personal file is
+  existing coding Antigravity links use ~/.gemini/config/skills. After a separately
+  authorized T3 upgrade, the shared manifest can register ~/.agents/skills there too;
+  verify discovery before retiring the old links. Muse's personal file is
   ~/.config/muse/AGENTS.md. On Linux, link Claude directly to agents/AGENTS.md;
   the Mac's CLAUDE.md import path is not portable.
-- T3's isolated Antigravity ACP profile needs its own GEMINI.md link and
-  config/mcp_config.json. T3 supplies its skill link; terminal configuration
-  does not automatically populate the other two. Preserve unrelated state and
-  use `serverUrl` where the shared template uses `url`.
+- T3's isolated Antigravity ACP profile needs shared instructions and its own
+  config/mcp_config.json. T3 0.1.11+ links global rules and 0.1.12+ also links
+  config/skills.json, while preserving profile-owned files. Verify the links on
+  the installed version; terminal MCP configuration is not automatically copied.
+  Preserve unrelated state and use `serverUrl` where the shared template uses `url`.
 - [mcp.json](mcp.json) supplies portable OAuth URL templates. Coding uses the
   direct Context7 /mcp endpoint with a private Authorization header, and a
   private header for Tavily too. Preserve these host-specific overrides when

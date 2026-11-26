@@ -37,7 +37,7 @@ Native T3 setup and authenticated MCP calls use the separate
 
 ## Hetzner
 
-Use `/srv/projects/config` as the native coding-host checkout. See the
+Use `/srv/agent-config` as the native coding-host checkout. See the
 [native workflow](agents/README.md#native-coding-host-workflow) for the initial
 reconciliation, explicit Git sync, native links and MCP acceptance. Publication
 and server application are separate; local checks do not establish live acceptance.
