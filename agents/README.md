@@ -151,6 +151,17 @@ coding host's default; Claude's native Bash sandbox is a separate user setting.
 Muse offers only Supervised and Full access; Antigravity can still ask native
 questions in Full access.
 
+November 26 follow-up: coding's running T3 server reports **0.1.13**. Its four
+shared skill bundles now load through a host-local
+`~/.gemini/config/skills.json` containing `/home/t3/.agents/skills`, also linked
+into the isolated T3 Antigravity profile. Native ACP command discovery passed in
+an isolated profile without a model call, and the four redundant Antigravity
+skill links were removed. All five existing native MCP files (Codex, Claude,
+Muse, terminal Antigravity and T3 Antigravity) were verified unchanged byte-for-byte;
+their API-key headers and private permissions were preserved. Muse's native MCP
+list still reports Context7 and Tavily. Fresh authenticated T3 provider turns
+remain separate from this configuration/discovery check.
+
 ### Routine configuration sync
 
 Keep affected sessions idle when replacing linked executable skill content.
@@ -195,9 +206,9 @@ initial reconciliation is complete, so it is not part of routine updates.
 
 - Link the shared instructions and full skill bundles from this checkout.
   Codex/Muse discover ~/.agents/skills; Claude uses ~/.claude/skills;
-  existing coding Antigravity links use ~/.gemini/config/skills. After a separately
-  authorized T3 upgrade, the shared manifest can register ~/.agents/skills there too;
-  verify discovery before retiring the old links. Muse's personal file is
+  Antigravity uses a host-local ~/.gemini/config/skills.json whose entry is the
+  absolute shared directory path (/home/t3/.agents/skills on coding). The tracked
+  Mac manifest contains a Mac path and must not be linked on coding. Muse's personal file is
   ~/.config/muse/AGENTS.md. On Linux, link Claude directly to agents/AGENTS.md;
   the Mac's CLAUDE.md import path is not portable.
 - T3's isolated Antigravity ACP profile needs shared instructions and its own
