@@ -1,6 +1,6 @@
 ---
 name: development-retrospective
-description: Diagnose and improve an agent-assisted development workflow from thread, diff, review and timing evidence. Use for on-demand reviews of recent T3 threads within or across projects, or when the user reports slow or frustrating development, excessive compaction, testing or review churn, or requests reassessment after model changes. Not for ordinary feature implementation, code review or automatic monitoring.
+description: Diagnose and improve an agent-assisted development workflow from thread, diff, review and timing evidence. Use for on-demand reviews of recent development conversations within or across projects, or when the user reports slow or frustrating development, excessive compaction, testing or review churn, or requests reassessment after model changes. Not for ordinary feature implementation, code review or automatic monitoring.
 ---
 
 # Development retrospective
@@ -9,7 +9,7 @@ Turn observed development friction into concrete changes to working practices,
 instructions, skills or tooling. Keep the investigation smaller than the problem.
 One coordinator is the default; this skill does not automatically launch a council.
 
-For “review recent work” requests, use the [T3 thread survey](references/thread-survey.md). A survey returns findings in the current conversation. Use the investigation below for a particular problem or an authorized change.
+For “review recent work” requests, use the [conversation survey](references/thread-survey.md). A survey returns findings in the current conversation. Use the investigation below for a particular problem or an authorized change.
 
 ## Diagnose and act
 
@@ -29,7 +29,7 @@ For “review recent work” requests, use the [T3 thread survey](references/thr
    benefit, preservation constraints and a way to undo it. Prefer fixing the common
    cause. Put durable routing in AGENTS.md, domain meaning in project documentation,
    executable behavior in code, reusable procedures in skills and environment
-   settings in native provider/T3 configuration. Avoid overlapping instructions.
+   settings in native harness configuration. Avoid overlapping instructions.
 5. When model behavior or a model update matters, read
    [provider guidance](references/provider-guidance.md), refresh the relevant
    official source and compare it with the actual harness. Do not infer effective

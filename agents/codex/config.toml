@@ -1,5 +1,0 @@
-[mcp_servers.context7]
-url = "https://mcp.context7.com/mcp/oauth"
-
-[mcp_servers.tavily]
-url = "https://mcp.tavily.com/mcp/"

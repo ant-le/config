@@ -36,7 +36,7 @@ the whole history: filter response fields and retain evidence identifiers.
   overlaps. Count unique consequential findings, not comments or approvals. Check
   whether corrections were verified and whether later defects escaped.
 - **Context:** Inspect representative source reads, tool responses, command output,
-  delegate returns and repeated briefs. Prefer native token/event metadata. T3
+  delegate returns and repeated briefs. Prefer native token/event metadata. Harness
   projection truncation is not proof that native model input was truncated.
   Run counts, checkpoints and activity items are not compaction counts.
 - **Delivery:** Is the agent repeatedly reconstructing state or preparing the same

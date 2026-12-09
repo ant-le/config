@@ -1,11 +1,8 @@
-
-# Private provider account state and credential files
-/claude/claude.json
-/claude/claude.json.*
-/claude/.credentials.json
-/codex/auth.json
-/codex/.credentials.json
-/scripts/__pycache__/
-/claude/.claude.json
-/claude/.claude.json.*
+# Machine-owned integrations and account state stay outside version control.
+/claude/
+/codex/
+/antigravity/
+/opencode/
 /t3/
+/local/
+/scripts/__pycache__/

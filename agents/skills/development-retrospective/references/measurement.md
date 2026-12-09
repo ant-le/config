@@ -37,19 +37,3 @@ Treat absent failures in a small sample as limited evidence. If a controlled
 comparison is authorized and useful, replay the same task from the same
 snapshot and model while varying one instruction. Keep result quality and
 required verification visible alongside time, tool calls and cost.
-
-## Initial case: openInvest, 2026-11-17
-
-The inspected eight localization PRs (#230–#237) each touched 6–13 files and
-repeated council/delivery cycles. One recovery slice's 43-test executions took
-4.33s and 4.31s; its saved passing log was 268 bytes. Three reviewer returns totalled
-15,031 characters; one multi-file source-read projection exceeded 20,000 characters.
-These observations motivated batching and bounded-output changes, not a claim that
-tests or reviews caused all session latency. Actual compaction cost was unavailable.
-The timestamps used for the earlier phase estimate came from progress messages,
-not exact merge events; do not reuse them as precise execution telemetry.
-
-Source: [original development thread](t3-thread://v2/87ebc219-a086-4d75-8687-2b50775c2eda/2cefd984-d413-4c6a-b300-5c5ad6ad4265),
-[sample recovery PR](https://github.com/ant-le/openInvest/pull/237).
-Read those sources before relying on the case; it is an example, not a benchmark
-for other projects, models or later revisions.

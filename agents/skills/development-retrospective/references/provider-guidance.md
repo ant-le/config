@@ -63,7 +63,7 @@ for notes whose audience and tooling support it. See
 1. Match the observed problem to a specific recommendation. A capability benchmark
    or large context window does not establish an appropriate review-batch size.
 2. Inspect the actual provider/harness capabilities before suggesting settings.
-   Distinguish API options from T3/native client options. Use available built-in
+   Distinguish API options from native client options. Use available built-in
    workflows before adding hooks, wrappers or custom orchestration.
 3. Remove obsolete or duplicative instructions when evidence supports it; do not
    keep appending model-specific prescriptions to always-loaded guidance.

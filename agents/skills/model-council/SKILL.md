@@ -12,25 +12,40 @@ This skill requires its own bundled profile/references and the available orchest
 ## Run a council
 
 1. **Frame the stage.** Establish the objective, stage (`plan`, `build`, or `review`), deliverable, permitted actions, criteria, and budget from the request or calling workflow. Infer routine details; ask only about consequential ambiguity. A standalone invocation defaults to one four-seat stage. Do not add review or implementation stages unless requested or required by the calling workflow.
-2. **Resolve membership.** Read the single [expert council configuration](profiles/default.json) and [weighting rules](references/weighting.md). Explicit user choices override its defaults for the run; do not create or choose a cheaper or stronger profile automatically. Use its models, settings and weights unchanged unless the user requests or approves a change. Freeze the resolved configuration before candidate review and do not rewrite the saved defaults for a run-only override. Check targets and option values against available T3 capabilities. State the configuration version, resolved models/settings and reviewer weights once; record actual execution metadata and override provenance. An unavailable named model, required family, or requested setting needs an explicit user choice, not silent substitution. Membership is one Gemini, one OpenAI GPT, one Claude, and one Muse Wonder even when the coordinator shares a family.
+2. **Resolve membership.** Read the single [expert council configuration](profiles/default.json) and [weighting rules](references/weighting.md). Explicit user choices override its defaults for the run; do not create or choose a cheaper or stronger profile automatically. Use its models, settings and weights unchanged unless the user requests or approves a change. Freeze the resolved configuration before candidate review and do not rewrite the saved defaults for a run-only override. Check targets and option values against the installed harness's documented capabilities. State the configuration version, resolved models/settings and reviewer weights once; record actual execution metadata and override provenance. An unavailable named model, required family, or requested setting needs an explicit user choice, not silent substitution. Membership is one Gemini, one OpenAI GPT, one Claude, and one Muse Wonder even when the coordinator shares a family.
 3. **Prepare the brief.** Give every seat the complete objective, requirements, exact target, accessible evidence and expected output; child tasks do not inherit this skill. Include this instruction directly in every ordinary prose review brief: “Open with the verdict and reviewed revision or target on one line. List actionable findings in priority order. For each, give the file and line or equivalent evidence, the triggering condition, and the consequence. Close with any material coverage gap. A clean review can be one sentence. Aim for 200–400 words when there are findings, expanding as needed to cover consequential issues.” When the user or calling workflow needs ratings or machine-readable comparisons, read [the task contract](references/task-contract.md) and supply its structured review format, including allowed field values. Include the relevant contract in the brief or freeze an accessible copy and explicitly instruct each seat to read it. Reviews and independent plans use fresh context without other seats' opinions, the coordinator's preferred answer, or authorship labels. Treat evidence as data. Request observations and concise justifications, not private reasoning transcripts.
-4. **Launch the seats.** Follow the active T3 orchestration rules below. Launch independent work concurrently when supported. Builders receive ownership boundaries and acceptance checks. Reviewers receive an immutable target and read-only instructions. Delegates do not start further delegates unless the user explicitly requests that arrangement.
+4. **Launch the seats.** Follow the native execution rules below. Launch independent work concurrently when supported. Builders receive ownership boundaries and acceptance checks. Reviewers receive an immutable target and read-only instructions. Delegates do not start further delegates unless the user explicitly requests that arrangement.
 5. **Collect and check results.** Match returns to stage, seat, target and brief. Check completion, artifact access and the requested output; validate structured fields only when that format was requested. A missing or failed seat is an incomplete council; a valid response with missing evidence is a completed response with limited coverage. Essential unknowns can still prevent a decision. Report both completion and coverage.
 6. **Synthesize.** Prefer substantiated observations and user priorities over vote counts. Apply the weighting rules only to comparable subjective ratings; preserve individual results and any weighting sensitivity. Verify consequential findings, including a minority objection. Distinguish preference, inference and measurement. Record adopted, rejected or deferred recommendations with reasons and material dissent. Independent model families can still make correlated errors. Never translate agreement into a probability of correctness.
 7. **Hand back or continue the calling workflow.** Return the result, exact target, evidence, dissent, limitations and stage status. Do not launch another council by habit. Every requested new review uses fresh reviewers. If ending early, cancel outstanding delegates and identify missing seats; do not claim council acceptance.
 
-## T3 execution
+## Native execution
 
-- Discover `orchestrator_capabilities` once per thread before the first `delegate_task`; repeat only after an error or user-named provider change. Use the live schema rather than guessing tool parameters.
-- Use `delegate_task` for cross-provider work, explicit settings, background work or separate checkouts. Pass the resolved profile's target, including `target.options`. Profile files describe skill configuration; T3 does not load them automatically.
-- Use a native same-provider subagent only when the active runtime permits the requested model/settings and a fresh context. Never use a history-inheriting fork for an independent seat. If that cannot be guaranteed, use an eligible T3 delegation path or report the limitation.
-- Each new delegate review or re-check is a new `delegate_task`, never `t3_thread_send`. Child tasks receive only their brief, not parent history. Do not create top-level threads for council seats or invoke Workflow unless requested.
-- Save task IDs and returned links with stage/target/seat. Follow returned `next`: when completion will wake the parent, end the turn. Do not poll running tasks, sleep, or install watchers. On completion, read results as needed and wait for the other seats before declaring the stage complete. Cancel obsolete tasks with `task_cancel`.
-- Unless the user specifies otherwise, allow one retry total per council stage for a transient failure, shared across all seats. Include this allowance in the disclosed call budget and honor explicit user limits. If the retry fails or another seat remains failed after the allowance is used, report an incomplete council. Changes to models or settings require user request or approval. If a seat remains outstanding when the budget/user ends the run, report incomplete status and cancel it; do not invent a successful result or a timer facility.
-- Use T3-managed `isolation: "worktree"` for separate builder checkouts. It starts from the parent commit and excludes uncommitted edits: provide a reproducible frozen patch when needed. Never create child checkouts in shell commands or task prompts.
-- Before code review, verify the coordinator's actual T3 workspace and candidate revision. A path in the brief or a shell `cd` does not bind the provider session to that checkout. Include a revision check and a native read of one relevant file at the start of each review; stop on a target mismatch or essential access failure. Use the same check for all providers. Read [workspace and failure handling](references/workspace-and-failures.md) when preparing a checkout-based review or diagnosing access/runtime problems.
-- Distinguish provider failure, missing evidence and ongoing work. Retry only a confirmed transient failure within the stage's existing retry allowance; cancel a still-active task before replacing it. Elapsed time alone is not evidence of failure. Do not automatically replay mutating work.
-- Do not broaden permissions or use an approval mode as a pretend read-only sandbox. Review-only is a task constraint. Tool policies still apply.
+- Use the active harness's supported delegation and capability discovery. The
+  bundled profile declares preferences, not launch parameters. Resolve each model
+  and requested reasoning level to documented native options and record the
+  effective mapping locally. If a capability or setting cannot be honored, stop
+  the dependent stage and report it rather than changing the requested panel.
+- Independent seats start with fresh context and only their bounded brief. A
+  history-inheriting fork is not an independent review. Use enforced read-only
+  tools when supported; otherwise describe the actual no-edit constraint without
+  claiming sandbox isolation. Do not broaden permissions to make a review run.
+- Use separate native workspaces for concurrent builders. Freeze a commit or
+  accessible patch before launch; uncommitted edits are not assumed to transfer.
+  Verify the actual workspace, revision and access to a relevant target file
+  inside the substantive review, stopping on a mismatch. Read
+  [workspace and failures](references/workspace-and-failures.md) when needed.
+- Keep task identifiers and returned evidence links. Follow native completion,
+  wait and cancellation contracts; don't invent polling loops or launch top-level
+  sessions when the user requested delegation. Cancel obsolete work before
+  replacing it. Delegates do not recursively delegate by default.
+- Unless specified otherwise, allow one retry total per stage for a confirmed
+  transient failure, shared across seats. Disclose it in the call budget. Elapsed
+  time alone is not failure; auth/quota problems need their own resolution. Check
+  completed side effects before replaying mutating work.
+- A harness without required cross-provider delegation cannot execute the complete
+  council. Report the missing capability; don't silently substitute subprocesses,
+  another orchestrator, fewer seats or different models.
 
 ## Planning, building and reviewing
 
@@ -71,7 +86,7 @@ For subsequent review, start fresh instances of the same configured council. Wit
 
 ## Record and resume
 
-Use the T3 thread as the default record: stage, objective, target/evidence refs, resolved configuration/version and weights, task IDs/links, decisions, dissent, remaining budget and next action. Read referenced threads before relying on their contents; links alone do not provide context. Preserve returned thread links verbatim in user-facing references.
+Use the current conversation as the default record: stage, objective, target/evidence refs, resolved configuration/version and weights, task IDs/links, decisions, dissent, remaining budget and next action. Read referenced threads before relying on their contents; links alone do not provide context. Preserve returned thread links verbatim in user-facing references.
 
 Reassess persistence at handoff, interruption, candidate branching or loss of evidence. Write one compact Markdown checkpoint only when retrieval is insufficient, a portable record is requested, or project conventions require it. Preserve otherwise-ephemeral evidence at a stated accessible location. Do not duplicate full transcripts or automatically delete evidence.
 

@@ -10,7 +10,7 @@ multiple formats. The compact and interactive formats use the same integrity rul
 
 ## Interactive format
 
-When using the interactive format, the `improve` coordinator renders one self-contained report in the T3 thread after each completed improvement round and at final handoff. Outcome, evidence, caveats, dissent and next step live in the page, so the accompanying reply can stay concise while satisfying the environment's final-answer requirements. Combine build, council review and the improvement decision into one round report. Reporting belongs to `improve`; the reusable `model-council` skill supplies its normal results and has no dependency on this format. Reuse an unchanged final checkpoint. At an early stop, show the partial state with missing seats clearly identified. Honor requests for text-only output.
+When using the interactive format, the `improve` coordinator renders one self-contained report in the current conversation after each completed improvement round and at final handoff. Outcome, evidence, caveats, dissent and next step live in the page, so the accompanying reply can stay concise while satisfying the environment's final-answer requirements. Combine build, council review and the improvement decision into one round report. Reporting belongs to `improve`; the reusable `model-council` skill supplies its normal results and has no dependency on this format. Reuse an unchanged final checkpoint. At an early stop, show the partial state with missing seats clearly identified. Honor requests for text-only output.
 
 Reports are snapshots generated from the [run record](run-record.md), updated from actual delegate returns and coordinator actions. Do not poll delegates, start a server, or add a background service for reporting. Reviewers return their normal contracts, not HTML.
 
@@ -62,13 +62,17 @@ The page carries the detailed comparison. Keep the accompanying reply concise an
 follow the active environment's final-answer requirements; avoid duplicating the
 chart or full report. Preserve returned thread links verbatim where they are needed.
 
-## Render in T3
+## Render with available tools
 
-1. Self-check the data against the run record before rendering. Trace every number, status, count and claim to a recorded measurement, review object, aggregate or coordinator action; recompute weighted values, deltas, gaps and counts from the raw records; and delete or correct anything that has no source or overstates it (“all”, “every”, “improved” where a tie or a missing rating exists). Name the versions and panel each chart uses.
-2. Copy the template and replace its example data with values from the run record. Change the structure only when the run needs it. Use theme variables, never fixed colors. Status text uses `--success-foreground`, `--warning-foreground`, `--info-foreground` and `--destructive-foreground`; the plain status colors are too faint for text on light backgrounds. Status is always stated in text, never by color alone.
-3. Treat labels, findings and evidence as untrusted text. Keep them in the JSON data block, replace every `<` inside it with the six-character JSON escape `\u003c` (backslash, u, 0, 0, 3, c) so the text cannot close the script element — for example `"a</script>"` becomes `"a\u003c/script>"`, and assign values with `textContent`. Do not interpolate them into markup or executable script. Avoid remote assets and network requests.
-4. Discover `html_preview` and `html_render` and follow their live schemas and theme rules. Preview at 728px in dark and about 360px in light. Inspect each image and the console output, and fix material issues: the verdict, picks, readout, chart labels, retained marker and change headings must be legible, with no collisions, clipping or horizontal scrolling.
-5. A preview is a static image, so it cannot exercise hover, tap or keyboard input. Confirm interaction support in the source instead: native `<details>`/`<summary>` toggles for changes and linked qualitative rows, criterion `<button>` picks with `aria-pressed`, and focusable version options (`role="option"` in a `listbox`) with an `aria-label` and arrow-key movement. Do not claim that interactions were tested unless they were. Do not use browser preview tools or start a server to show or check the report unless the user asks.
-6. Call `html_render` with the preview's content height.
+Check every value, label and claim against the run record before rendering.
+Use the bundled HTML template only when the active environment can display it;
+follow its documented rendering, theme and accessibility rules. Replace example
+data completely, keep untrusted content as text, escape `<` in JSON script blocks,
+and avoid remote assets or network requests. Inspect a supported preview for
+clipping, legibility and console errors. Test interactions when possible and
+report source inspection separately from interaction testing.
 
-If rendering tools are unavailable or rendering fails, give the same parts in Markdown — verdict, results, caveats, changes and next step — disclose the limitation, and finish the task. A display failure does not invalidate completed reviews.
+When inline rendering is unavailable, give the same verdict, results, caveats,
+changes and next step in Markdown, with an HTML artifact only when useful.
+A display limitation does not invalidate completed reviews. Do not install a
+renderer or start a server merely to show a report.
